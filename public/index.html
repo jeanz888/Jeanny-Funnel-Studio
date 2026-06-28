@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeanny Funnel Studio — Business Funnel Package</title>
+  <meta name="description" content="AI-powered business funnel strategy tool. Built by Jeanny Studio, Queenstown NZ." />
+
+  <!-- CSS lives in its own folder — easy to update separately -->
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER / NAVIGATION
+       ============================================================ -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="logo">Jeanny <span>Studio</span></div>
+      <span class="nav-badge">Business Funnel Package</span>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero__eyebrow">Powered by Claude AI · jeannystudio.co.nz</span>
+      <h1 class="hero__title">
+        Turn browsers into buyers.<br>
+        <em>In minutes, not months.</em>
+      </h1>
+      <p class="hero__sub">
+        A complete AI funnel strategist for Queenstown businesses. Get your audience profile,
+        email sequence, social content, landing page copy, and revenue projection — instantly.
+      </p>
+
+      <div class="form-group" style="max-width:320px; margin-top:18px;">
+        <label for="aiProvider" style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">AI provider</label>
+        <select id="aiProvider" style="margin-top:6px;">
+          <option value="anthropic">Claude (Anthropic)</option>
+          <option value="gemini">Google Gemini</option>
+        </select>
+      </div>
+
+      <!-- TOOL SWITCHER TABS -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="funnel" onclick="switchTab('funnel')">
+          Funnel Strategy Generator
+        </button>
+        <button class="tab-btn" data-tab="pitch" onclick="switchTab('pitch')">
+          Sales Pitch Builder
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main class="container" style="padding-bottom: 80px;">
+
+    <!-- ======================================================
+         PANEL 1: FUNNEL STRATEGY GENERATOR
+         ====================================================== -->
+    <div class="tool-panel active" id="panel-funnel">
+      <div class="card card--glow">
+        <h2 class="card__title">Business Funnel Strategy</h2>
+        <p class="card__sub">
+          Fill in your business details. The AI will generate a complete funnel strategy —
+          audience profile, stage tactics, 3-email sequence, social content, landing page copy,
+          and revenue projection.
+        </p>
+
+        <!-- Demo prefill button -->
+        <div style="margin-bottom: var(--space-lg);">
+          <button id="load-demo" class="btn btn--outline" style="font-size:0.8rem; padding:8px 20px;">
+            ✦ Load Jeanny Studio demo
+          </button>
+          <span style="font-size:0.75rem; color:var(--text-muted); margin-left:12px;">
+            See an example with real data
+          </span>
+        </div>
+
+        <form id="funnel-form">
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="businessName">Business name *</label>
+              <input type="text" id="businessName" placeholder="e.g. Jeanny Studio" required />
+            </div>
+
+            <div class="form-group">
+              <label for="businessType">Business type *</label>
+              <select id="businessType" required>
+                <option value="">Select type…</option>
+                <option value="web-ai">Web design / AI services</option>
+                <option value="cafe">Café / Coffee</option>
+                <option value="transport">Transport / Tours</option>
+                <option value="accommodation">Accommodation</option>
+                <option value="adventure">Adventure / Activities</option>
+                <option value="retail">Retail / Shop</option>
+                <option value="tradesperson">Tradesperson / Services</option>
+                <option value="fitness">Fitness / Health</option>
+                <option value="beauty">Beauty / Wellness</option>
+                <option value="mortgage">Mortgage / Finance</option>
+                <option value="other">Other local business</option>
+              </select>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="mainService">Main service or product *</label>
+              <input type="text" id="mainService"
+                placeholder="e.g. Web design and AI-powered business tools for local businesses" required />
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="targetCustomer">Target customer</label>
+              <input type="text" id="targetCustomer"
+                placeholder="e.g. Small tourism businesses in Queenstown wanting more online bookings" />
+            </div>
+
+            <div class="form-group">
+              <label for="location">Location</label>
+              <input type="text" id="location" placeholder="e.g. Queenstown, NZ" />
+            </div>
+
+            <div class="form-group">
+              <label for="pricePoint">Price point</label>
+              <input type="text" id="pricePoint" placeholder="e.g. $1,800 setup + $350/month" />
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="currentProblem">Current marketing challenge</label>
+              <textarea id="currentProblem" rows="3"
+                placeholder="e.g. We post on Instagram but get no leads — no system to follow up with people who enquire"></textarea>
+            </div>
+
+          </div><!-- /form-grid -->
+
+          <button type="submit" id="funnel-submit-btn" class="btn btn--primary btn--full">
+            Generate my funnel strategy →
+          </button>
+        </form>
+
+        <!-- Loading spinner -->
+        <div class="loading-overlay" id="funnel-loading">
+          <div class="spinner"></div>
+          <p>Your AI business advisor is building your funnel strategy…</p>
+          <p style="margin-top:6px; font-size:0.8rem;">This takes 15–30 seconds. Please wait.</p>
+        </div>
+      </div>
+
+      <!-- Results render here -->
+      <div class="results" id="funnel-results"></div>
+    </div>
+    <!-- /panel-funnel -->
+
+
+    <!-- ======================================================
+         PANEL 2: SALES PITCH BUILDER
+         ====================================================== -->
+    <div class="tool-panel" id="panel-pitch">
+      <div class="card card--glow">
+        <h2 class="card__title">Sales Pitch Builder</h2>
+        <p class="card__sub">
+          Generate a personalised one-page sales pitch for a prospect.
+          Show this to a potential client at a café meeting or print it and leave it behind.
+          Built for Jeanny Studio's Business Funnel Package.
+        </p>
+
+        <form id="pitch-form">
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="pitchBusinessName">Prospect business name</label>
+              <input type="text" id="pitchBusinessName"
+                placeholder="e.g. Arrowtown Honey Co." />
+            </div>
+
+            <div class="form-group">
+              <label for="pitchBusinessType">Business type</label>
+              <input type="text" id="pitchBusinessType"
+                placeholder="e.g. Café and artisan food producer" />
+            </div>
+
+            <div class="form-group">
+              <label for="pitchLocation">Location</label>
+              <input type="text" id="pitchLocation"
+                placeholder="e.g. Arrowtown, Queenstown-Lakes" />
+            </div>
+
+            <div class="form-group">
+              <label for="pitchPainPoint">Their main problem</label>
+              <input type="text" id="pitchPainPoint"
+                placeholder="e.g. No website, relying only on foot traffic and Facebook" />
+            </div>
+
+          </div>
+
+          <button type="submit" id="pitch-submit-btn" class="btn btn--primary btn--full">
+            Generate sales pitch →
+          </button>
+        </form>
+
+        <!-- Loading -->
+        <div class="loading-overlay" id="pitch-loading">
+          <div class="spinner"></div>
+          <p>Writing your personalised sales pitch…</p>
+        </div>
+      </div>
+
+      <!-- Results render here -->
+      <div class="results" id="pitch-results"></div>
+    </div>
+    <!-- /panel-pitch -->
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Built by <a href="https://jeannystudio.co.nz" target="_blank">Jeanny Studio</a> ·
+        Queenstown-Lakes, New Zealand ·
+        <a href="mailto:hello@jeannystudio.co.nz">hello@jeannystudio.co.nz</a>
+      </p>
+      <p style="margin-top:8px; font-size:0.75rem;">
+        Powered by Claude AI or Google Gemini · For demo and client presentation use
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript is loaded last — CSS is separate, JS is separate -->
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# ============================================================
+# JEANNY FUNNEL STUDIO — .gitignore
+# These files and folders are NEVER uploaded to GitHub
+# ============================================================
+
+# Your secret API key — MOST IMPORTANT
+.env
+
+# Node modules (huge folder — npm install recreates it)
+node_modules/
+
+# OS clutter
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build output (if any)
+dist/
+build/
